@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name=".ICRSApplication"
+        android:allowBackup="true"
+        android:label="@string/app_display_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+
+            <!-- Standard launcher intent -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!--
+                Deeplink: icrs://course/{courseId}
+                Usage:
+                  adb shell am start -W -a android.intent.action.VIEW \
+                      -d "icrs://course/42" com.example.icrs
+
+                Opens the app and navigates directly to that course's recommendations.
+                android:autoVerify="true" enables App Link verification (requires assetlinks.json
+                on the server for HTTPS links — for custom scheme it's optional).
+            -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="icrs"
+                    android:host="course" />
+            </intent-filter>
+
+            <!--
+                Web deeplink: https://icrs.example.com/course/{courseId}
+                Requires Digital Asset Links file at:
+                  https://icrs.example.com/.well-known/assetlinks.json
+            -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="icrs.example.com"
+                    android:pathPrefix="/course" />
+            </intent-filter>
+
+        </activity>
+
+    </application>
+
+</manifest>
